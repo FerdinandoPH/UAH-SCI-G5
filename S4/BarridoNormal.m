@@ -8,7 +8,8 @@ rng(1);
 refs = 10*rand(N,2) - 5;
 
 modelo = 'PositionControl';
-bloque = [modelo '/Fuzzy Logic ' newline 'Controller'];
+% El bloque borroso esta dentro del subsistema Fuzzy_Controller (Mux + FLC + Demux)
+bloque = [modelo '/Fuzzy_Controller/Fuzzy Logic ' newline 'Controller'];
 fis_base = readfis('ControlBorroso.fis');
 
 a_vals = [0.3 0.6 1.0 1.5];

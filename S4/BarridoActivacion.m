@@ -7,7 +7,8 @@ obsx = 2;  obsy = 0;
 
 d_act = [0.6 0.8 1.0 1.5 2.0 3.0];
 modelo = 'EvitarObstaculo';
-bloque = [modelo '/Fuzzy Logic ' newline 'Controller'];
+% El bloque borroso esta dentro del subsistema Fuzzy_Controller (Mux + FLC + Demux)
+bloque = [modelo '/Fuzzy_Controller/Fuzzy Logic ' newline 'Controller'];
 
 fis_base = readfis('ControlBorrosoObs.fis');
 load_system(modelo);

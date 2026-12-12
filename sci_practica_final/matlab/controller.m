@@ -6,7 +6,7 @@ cd(fileparts(mfilename('fullpath')));
 
 %% 1. CONFIGURACION DE ROS 2
 % Debe coincidir con ROS_DOMAIN_ID del simulador y del modelo Simulink.
-dominioROS2 = 42;
+dominioROS2 = 4;
 validateattributes(dominioROS2,{'numeric'},{'scalar','integer','>=',0,'<=',232});
 setenv('ROS_DOMAIN_ID', num2str(dominioROS2));
 

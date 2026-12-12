@@ -24,11 +24,9 @@ plot(x(1), y(1), 'bo', 'MarkerFaceColor', 'b');   % inicio del robot
 leyenda = {'Robot', 'Inicio robot'};
 
 
-th  = salida_theta.signals.values;
-ed  = E_d.signals.values;
-eth = E_theta.signals.values;
-xr = x + ed .* cos(eth + th);
-yr = y + ed .* sin(eth + th);
+% Referencia exportada por el modelo (bloques To Workspace xref e yref)
+xr = xref.signals.values;
+yr = yref.signals.values;
 
 plot(xr, yr, 'r--', 'LineWidth', 1.5);
 plot(x_0, y_0, 'rx', 'MarkerSize', 10, 'LineWidth', 2);   % inicio referencia
