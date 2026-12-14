@@ -17,7 +17,7 @@ hide:
 
     2. Instalar Docker Engine y Compose:
 
-    ```powershell
+        ```bash
         # Add Docker's official GPG key:
         sudo apt update
         sudo apt install ca-certificates curl
@@ -38,7 +38,7 @@ hide:
         sudo apt update
         ```
 
-        ```powershell
+        ```bash
         sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
         ```
 
@@ -59,49 +59,38 @@ hide:
         wsl --install -d Ubuntu
         wsl --update
         ```
+    Si no deja instalarlo, comprobar que está la virtualización activada, tanto en Windows 11, como en la BIOS del PC.
 
-    2. **Reiniciar** el equipo. Abrir Ubuntu desde PowerShell y configurar el usuario y la contraseña que se soliciten:
+    2. **Reiniciar** el equipo.
+    
+    3. Abrir WSL "Ubuntu" y configurar el usuario y la contraseña que se solicitan:
+    
+    - Desde PowerShell:
 
         ```powershell
         wsl -d Ubuntu
         ```
+    - O con el icono "WSL" o "Ubuntu")
 
-        Salir de Ubuntu:
+
+        Para salir de "WSL" / "Ubuntu":
 
         ```bash
         exit
         ```
 
-    3. Activar la [red reflejada de WSL2](https://learn.microsoft.com/en-us/windows/wsl/networking#mirrored-mode-networking) desde PowerShell:
+    4. Configurar la red en modo **NAT** a través de la aplicación "WSL settings"  -->  Funciones de Red / Modo de Red     
+
+    5. Reiniciar WSL / Ubuntu para Aplicar los cambios.
+
+    6. Instalar **Git y Make** en WSL / Ubuntu:
 
         ```powershell
-        @'
-        [wsl2]
-        networkingMode=mirrored
-        '@ | Set-Content "$env:USERPROFILE\.wslconfig" -Encoding ascii
+        sudo apt update
+        sudo apt install -y git make
         ```
 
-        !!! warning ""
-            Este comando sobrescribe `.wslconfig` si ya existe.
-
-    4. Aplicar los cambios:
-
-        ```powershell
-        wsl --shutdown
-        ```
-
-    5. Instalar **Git y Make** en Ubuntu desde PowerShell:
-
-        ```powershell
-        wsl -d Ubuntu -- sudo apt update
-        wsl -d Ubuntu -- sudo apt install -y git make
-        ```
-
-    6. Entrar en Ubuntu e instalar **Docker Engine y Docker Compose**:
-
-        ```powershell
-        wsl -d Ubuntu
-        ```
+    7. Instalar **Docker Engine y Docker Compose** en WSL / Ubuntu:
 
         ```powershell
         # Add Docker's official GPG key:
@@ -128,30 +117,27 @@ hide:
         sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
         ```
 
-
-        Al terminar, salir de Ubuntu:
+        Al terminar, salir de WSL / Ubuntu:
 
         ```bash
         exit
         ```
 
-    7. Habilitar Docker y el acceso para el usuario desde PowerShell:
+    8. Habilitar Docker y el acceso para el usuario desde WSL / Ubuntu:
 
         ```powershell
-        wsl -d Ubuntu -- sudo systemctl enable --now docker
-        wsl -d Ubuntu -- bash -lc 'sudo usermod -aG docker "$USER"'
-        wsl --shutdown
+        sudo systemctl enable --now docker
+        sudo usermod -aG docker "$USER"
         ```
 
-    8. Comprobar Docker y abrir Ubuntu para trabajar:
+    9. Reiniciar WSL / Ubuntu y Comprobar Docker:
 
         ```powershell
-        wsl -d Ubuntu -- docker compose version
-        wsl -d Ubuntu -- docker run --rm hello-world
-        wsl -d Ubuntu
+        docker compose version
+        docker run --rm hello-world
         ```
 
-    9. Permitir el tráfico de ROS en el [firewall de Windows y WSL](https://learn.microsoft.com/en-us/windows/wsl/networking#wsl-and-firewall) si es necesario para la red utilizada.
+    10. Permitir el tráfico de ROS en el [firewall de Windows y WSL](https://learn.microsoft.com/en-us/windows/wsl/networking#wsl-and-firewall) si es necesario para la red utilizada.
 
 === "macOS Intel"
 
@@ -162,8 +148,11 @@ hide:
         ```
 
     2. Instalar y abrir [OrbStack](https://docs.orbstack.dev/quick-start). Incluye Docker y Compose.
+    
     3. En **Settings → Docker**, mantener activado **Expose ports to LAN**. Mantener la red predeterminada **`bridge`** de Docker.
+    
     4. Este proyecto selecciona el [modo `host` de OrbStack](https://docs.orbstack.dev/docker/host-networking), disponible sin configuración adicional; no cambiarlo a `bridge` en `compose.yaml`.
+    
     5. Como alternativa, instalar [Docker Desktop para Intel](https://docs.docker.com/desktop/setup/install/mac-install/), versión **4.34 o posterior**, y activar **Settings → Resources → Network → Enable host networking → Apply and restart**.
 
 === "macOS Apple Silicon"
@@ -204,14 +193,9 @@ hide:
     ROS_DOMAIN_ID=22
     ```
 
-    `make run` lee este archivo. Usar el mismo valor en MATLAB y en la
+    El contenedor lee este archivo. Usar el mismo valor de ROS_DOMAIN_ID en MATLAB y en la
     configuración ROS 2 del modelo Simulink.
-    Si se modifica con la simulación en marcha, detenerla con **Ctrl+C** y
-    volver a ejecutar `make run` para crear el contenedor con el nuevo dominio.
-3. Construir la imagen:
+   
+    Los cambios posteriores se explican en [Cambiar el dominio ROS2](ejecucion.md#cambiar-el-dominio-ros2).
 
-    ```bash
-    make build
-    ```
-
-4. Continuar en [Ejecución](ejecucion.md).
+3. Continuar en [Ejecución](ejecucion.md#construir-y-lanzar) para construir la imagen y lanzar el simulador.
